@@ -9,7 +9,7 @@ about two seconds from a warm pool and destroyed when the sample ends. Tasks wri
 pip install inspect-capsulate
 ```
 
-Python 3.10 or later, Inspect AI 0.3.298 or later in the 0.3 line, and the
+Python 3.11 or later (as Inspect AI itself), Inspect AI 0.3.298 or later in the 0.3 line, and the
 [`capsulate`](https://pypi.org/project/capsulate/) SDK (installed with it). Installing the package registers the
 `capsulate` sandbox with Inspect; nothing else to configure.
 
