@@ -1,0 +1,63 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "inspect-capsulate"
+dynamic = ["version"]
+description = "Capsulate sandboxes for Inspect AI: each sample runs in its own cloud virtual machine"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Capsulate", email = "hello@capsulate.dev" }]
+requires-python = ">=3.10"
+keywords = ["inspect-ai", "sandbox", "evals", "capsulate", "virtual-machine"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Typing :: Typed",
+]
+dependencies = ["inspect_ai>=0.3.298,<0.4", "capsulate>=0.1.1,<0.2", "pyyaml>=6"]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "pytest-asyncio>=0.23", "mypy>=1.10", "types-PyYAML", "ruff>=0.6", "build>=1.2"]
+
+[project.entry-points.inspect_ai]
+inspect_capsulate = "inspect_capsulate._registry"
+
+[project.urls]
+Homepage = "https://capsulate.dev"
+Repository = "https://github.com/capsulatedev/inspect-capsulate"
+Changelog = "https://github.com/capsulatedev/inspect-capsulate/blob/main/CHANGELOG.md"
+
+[tool.hatch.version]
+path = "inspect_capsulate/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["inspect_capsulate"]
+
+[tool.hatch.build.targets.sdist]
+include = ["inspect_capsulate", "tests", "README.md", "CHANGELOG.md", "LICENSE", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = ["live: runs against Capsulate itself (needs CAPSULATE_LIVE=1 and CAPSULATE_API_KEY)"]
+
+[tool.mypy]
+strict = true
+files = ["inspect_capsulate"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"inspect_capsulate/_shell.py" = ["UP031"]

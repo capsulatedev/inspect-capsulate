@@ -1,0 +1,14 @@
+# Two services: commands go to the one marked x-default; the other is reachable as its own sandbox.
+services:
+  agent:
+    build: .
+    command: "tail -f /dev/null"
+    init: true
+    environment:
+      TASK_LABEL: "${SAMPLE_METADATA_LABEL:-none}"
+    x-default: true
+  helper:
+    image: buildpack-deps:bookworm-scm
+    working_dir: /srv
+    command: "tail -f /dev/null"
+    init: true
